@@ -37,6 +37,7 @@ addUrl('/service-areas/', '0.9');
 addUrl('/about/', '0.8');
 addUrl('/contact/', '0.8');
 addUrl('/blog/', '0.8');
+addUrl('/plomero-anaheim-ca/', '0.9');
 addUrl('/privacy-policy/', '0.4', 'monthly');
 addUrl('/terms/', '0.4', 'monthly');
 
