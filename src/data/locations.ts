@@ -108,8 +108,9 @@ export const LOCATIONS: Location[] = [
       "Tankless conversions requiring gas line resizing in older construction",
     ],
     intro: [
+      "Looking for a plumber in Fullerton, CA? Visoso Plumbing provides residential plumbing services for homeowners dealing with leaks, clogged drains, water heater problems, damaged pipes and other plumbing issues. Our service team is based in nearby Anaheim and serves Fullerton and north Orange County daily, helping homeowners understand the cause of a plumbing problem and choose an appropriate repair solution.",
       "Fullerton mixes some of the most beautiful older homes in north Orange County with hillside properties where elevation creates its own plumbing behavior. Pressure that is fine at the bottom of a hill can be well above safe limits further along the system, and homes without a functioning regulator quietly destroy their own fixtures and water heaters.",
-      "We also serve landlords and student housing near Cal State Fullerton, where high occupancy accelerates fixture wear. Property owners appreciate flat-rate pricing and documented service invoices.",
+      "A plumbing emergency can cause water damage and disrupt your home. If you have a burst pipe, overflowing drain, major leak or another urgent plumbing issue, contact our team for [emergency plumbing in Fullerton](/emergency-plumbing-{{locationSlug}}-ca). We also provide [water heater repair and installation](/water-heater-repair-{{locationSlug}}-ca) if your unit is leaking, producing inconsistent hot water or making unusual noises, as well as [drain cleaning](/drain-cleaning-{{locationSlug}}-ca) and flat-rate service for landlords and student housing near Cal State Fullerton.",
     ],
   },
   {

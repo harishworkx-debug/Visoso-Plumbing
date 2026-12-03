@@ -231,7 +231,7 @@ function SeoLandingPage() {
           {locationOnly ? (
             <>
               <Eyebrow>Local Conditions</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold">Plumbing Problems We See In {location.name}</h2>
+              <h2 className="mt-5 text-3xl font-extrabold">Plumbing Problems We Help With In {location.name}</h2>
               <p className="mt-4 text-muted-foreground">Homes here range across {location.housingEra}. These are recurring issues our team is equipped to diagnose:</p>
               <ul className="mt-7 grid gap-4">
                 {location.localIssues.map(issue => (
