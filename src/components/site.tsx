@@ -160,6 +160,12 @@ export function Navbar() {
           <Link to="/blog" className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-secondary">
             Blog
           </Link>
+          <a
+            href="/plumbing-locations"
+            className="rounded-full bg-primary-soft px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Locations
+          </a>
           <Link to="/about" className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-secondary">
             About
           </Link>
