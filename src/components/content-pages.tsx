@@ -8,6 +8,7 @@ import { CallBtn, Eyebrow, FAQBlock, FinalCTA, Section } from "@/components/site
 import { BUSINESS, fullAddress } from "@/data/business";
 import { LOCATIONS } from "@/data/locations";
 import { POSTS } from "@/data/blog";
+import { PARTNER_STATES } from "@/data/partnerLocations";
 import { SERVICES } from "@/data/services";
 
 const serviceFaqs = [
@@ -196,7 +197,52 @@ export function ServicesPage() {
   );
 }
 
-export function AreasPage() { return <><PageHero eyebrow="Based In West Anaheim" title="Plumbing Across Orange County" sub="Fast local service from technicians who understand the pipe materials, water pressure and housing patterns in your neighborhood." image={anaheimImage} imageAlt="Anaheim California neighborhood served by Visoso Plumbing"><CallBtn /></PageHero><Section className="!py-8 bg-surface border-y border-border"><div className="mx-auto max-w-4xl text-center"><p className="text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Service-Area Business Model: </strong>Visoso Plumbing is headquartered at 2322 W Greenacre Ave in Anaheim, CA. Rather than operating separate walk-in storefronts in each city, our mobile service trucks are dispatched directly to your home across Orange County with rapid response times.</p></div></Section><Section><div className="grid gap-6 md:grid-cols-2">{LOCATIONS.map(location => <Link key={location.slug} to="/$slug" params={{ slug: `plumber-${location.slug}-ca` }} className="group grid overflow-hidden rounded-3xl border border-border bg-card shadow-card sm:grid-cols-[12rem_1fr]"><img src={location.image} alt={location.imageAlt} loading="lazy" className="h-full min-h-52 w-full object-cover" /><div className="p-6"><p className="text-xs font-bold uppercase text-accent">ZIP {location.zips.join(", ")}</p><h2 className="mt-2 text-2xl font-bold">Plumber in {location.name}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{location.intro.join(" ")}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary">View Plumber in {location.name} <ArrowRight className="h-4 w-4" /></span></div></Link>)}</div></Section><FinalCTA title="Need A Local Plumber Today?" /></>; }
+export function PartnerAreasPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Nationwide Network"
+        title="Our Service Area Network"
+        sub="Visoso Plumbing connects homeowners with trusted local plumbing teams across hundreds of communities in 37 states. Find your city below."
+        image={anaheimImage}
+        imageAlt="Communities served across the national plumbing service network"
+      >
+        <CallBtn />
+      </PageHero>
+      <Section>
+        <div className="space-y-14">
+          {PARTNER_STATES.map(({ state, cities }) => (
+            <div key={state}>
+              <h2 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-tight md:text-3xl">
+                {state}
+                <span className="text-sm font-semibold text-muted-foreground">
+                  {cities.length} {cities.length === 1 ? "city" : "cities"}
+                </span>
+              </h2>
+              <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {cities.map((loc) => (
+                  <li key={loc.url}>
+                    <a
+                      href={loc.url}
+                      className="group inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      Plumber in {loc.city}
+                      <ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <FinalCTA title="Need A Local Plumber Today?" />
+    </>
+  );
+}
+
+export function AreasPage() { return <><PageHero eyebrow="Based In West Anaheim" title="Plumbing Across Orange County" sub="Fast local service from technicians who understand the pipe materials, water pressure and housing patterns in your neighborhood." image={anaheimImage} imageAlt="Anaheim California neighborhood served by Visoso Plumbing"><CallBtn /></PageHero><Section className="!py-8 bg-surface border-y border-border"><div className="mx-auto max-w-4xl text-center"><p className="text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Service-Area Business Model: </strong>Visoso Plumbing is headquartered at 2322 W Greenacre Ave in Anaheim, CA. Rather than operating separate walk-in storefronts in each city, our mobile service trucks are dispatched directly to your home across Orange County with rapid response times.</p><p className="mt-4"><a href="/partner-service-areas/" className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">Looking outside California? Browse our nationwide service area network <ArrowRight className="h-4 w-4" /></a></p></div></Section><Section><div className="grid gap-6 md:grid-cols-2">{LOCATIONS.map(location => <Link key={location.slug} to="/$slug" params={{ slug: `plumber-${location.slug}-ca` }} className="group grid overflow-hidden rounded-3xl border border-border bg-card shadow-card sm:grid-cols-[12rem_1fr]"><img src={location.image} alt={location.imageAlt} loading="lazy" className="h-full min-h-52 w-full object-cover" /><div className="p-6"><p className="text-xs font-bold uppercase text-accent">ZIP {location.zips.join(", ")}</p><h2 className="mt-2 text-2xl font-bold">Plumber in {location.name}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{location.intro.join(" ")}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary">View Plumber in {location.name} <ArrowRight className="h-4 w-4" /></span></div></Link>)}</div></Section><FinalCTA title="Need A Local Plumber Today?" /></>; }
+
 
 export function AboutPage() { return <><PageHero eyebrow="Visoso Plomería Económica" title="Local Plumbing With Standards" sub="Visoso Plumbing is a local plumbing company serving Anaheim and surrounding Orange County communities." image={aboutImage} imageAlt="Visoso Plumbing service"><CallBtn /></PageHero><Section><div className="mx-auto max-w-4xl prose-local"><h2>Your Trusted Anaheim Plumbers</h2><p>Visoso Plumbing serves homeowners with fast, honest, and reliable residential plumbing services. We understand the plumbing patterns of the neighborhoods we serve and carry the parts those homes actually need.</p><p>Our team works in English and Spanish, answers emergencies around the clock and provides a clear price before approved work begins.</p><h2>What you can expect</h2><ul>{["A realistic arrival window", "Protection for floors and finished surfaces", "Diagnosis before replacement", "Repair options explained in plain language", "Testing after work is complete", "A clean workspace and workmanship warranty"].map(i=><li key={i}>{i}</li>)}</ul><h2>Residential plumbing service</h2><p>Our expert plumbers work on residential homes and properties. Fully stocked vehicles let us finish most routine repairs in one visit.</p></div></Section><FinalCTA /></>; }
 

@@ -3,6 +3,7 @@ const fs = require('fs');
 const locationsContent = fs.readFileSync('src/data/locations.ts', 'utf8');
 const servicesContent = fs.readFileSync('src/data/services.ts', 'utf8');
 const blogContent = fs.readFileSync('src/data/blog.ts', 'utf8');
+const partnerContent = fs.readFileSync('src/data/partnerLocations.ts', 'utf8');
 
 const extractSlugs = (content) => {
   const slugs = [];
@@ -56,6 +57,14 @@ services.forEach(srv => {
 // 4. Blog articles
 blogs.forEach(slug => {
   addUrl(`/blog/${slug}/`, '0.7');
+});
+
+// 5. Nationwide partner service area page + partner network sites
+addUrl('/partner-service-areas/', '0.8');
+const partnerUrls = partnerContent.match(/https:\/\/[a-z0-9.\-'']+\.visosoplomeriaeconomica\.com\//g) || [];
+[...new Set(partnerUrls)].forEach(url => {
+  xml += `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+  urlCount++;
 });
 
 xml += '</urlset>\n';

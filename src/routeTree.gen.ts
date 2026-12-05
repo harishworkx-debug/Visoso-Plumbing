@@ -14,6 +14,7 @@ import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PartnerServiceAreasRouteImport } from './routes/partner-service-areas'
 import { Route as PlomeroAnaheimCaRouteImport } from './routes/plomero-anaheim-ca'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
@@ -44,6 +45,11 @@ const BlogRoute = BlogRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerServiceAreasRoute = PartnerServiceAreasRouteImport.update({
+  id: '/partner-service-areas',
+  path: '/partner-service-areas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlomeroAnaheimCaRoute = PlomeroAnaheimCaRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
+  '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
+  '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
+  '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/partner-service-areas'
     | '/plomero-anaheim-ca'
     | '/privacy-policy'
     | '/service-areas'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/partner-service-areas'
     | '/plomero-anaheim-ca'
     | '/privacy-policy'
     | '/service-areas'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/contact'
+    | '/partner-service-areas'
     | '/plomero-anaheim-ca'
     | '/privacy-policy'
     | '/service-areas'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRouteWithChildren
   ContactRoute: typeof ContactRoute
+  PartnerServiceAreasRoute: typeof PartnerServiceAreasRoute
   PlomeroAnaheimCaRoute: typeof PlomeroAnaheimCaRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner-service-areas': {
+      id: '/partner-service-areas'
+      path: '/partner-service-areas'
+      fullPath: '/partner-service-areas'
+      preLoaderRoute: typeof PartnerServiceAreasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plomero-anaheim-ca': {
@@ -270,6 +290,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogRoute: BlogRouteWithChildren,
   ContactRoute: ContactRoute,
+  PartnerServiceAreasRoute: PartnerServiceAreasRoute,
   PlomeroAnaheimCaRoute: PlomeroAnaheimCaRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
