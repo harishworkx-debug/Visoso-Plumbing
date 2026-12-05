@@ -2,26 +2,27 @@
 
 ## Product intent & audience
 
-- Multi-site plumbing/viscosity ("visosoplomeriaeconomica") local-services network: root site plus per-city subdomains across many US states (small towns/cities in VT, NH, ME, NY, AZ, NV, UT, NM, CO, ID, CA, MT, WY, KY, VA, WV, etc.).
-- Root site acts as hub; goal this turn: a directory page linking to all partner city sites, plus SEO visibility (sitemap inclusion).
+- Multi-site plumbing ("visosoplomeriaeconomica") local-services network: root site plus per-city subdomains across many US states (VT, NH, ME, NY, MA, AZ, NV, UT, NM, CO, ID, CA, MT, WY, KY, VA, WV). Root site is a hub; existing site focus is Orange County, CA.
+- Root site now hosts two nationwide directory pages linking all partner city sites, for SEO and internal linking.
 
 ## Brand personality & voice
 
-- Standard local-services tone: trust-oriented, city-specific ("Plumber in [City]" link phrasing).
+- Trust-oriented local-services tone; "Plumber in [City]" link phrasing.
 
 ## Visual design & UX direction
 
-- Vite + React (framework: vite-react).
-- Network page at `/partner-service-areas/` titled "Our Service Area Network"; partner links grouped by state.
-- Links styled with hover highlight; page styled to match the existing site design (reuse existing patterns/components).
+- Vite + React.
+- Directory page 1: `/partner-service-areas/` — "Our Service Area Network", partner links grouped by state as a column list, hover highlights, matches existing site components.
+- Directory page 2: `/plumbing-locations/` — "Plumbing Locations Directory", intentionally different style: state cards with city "tag" buttons. Both pages cross-link; page 2 links back to the Orange County service-areas page.
 
 ## Decisions, constraints & rationale
 
-- Partner URLs live in a dedicated data file; page component + route added, with a visible link from the existing service-areas page ("Looking outside California? …nationwide service area network") — existing site focus appears to be Orange County, CA.
-- All partner URLs plus the new page added to the generated sitemap (660 URLs total, verified after build).
-- Apostrophe in "thompson's-station-tennessee" kept verbatim per provided list; flag if slug should be "thompsons".
+- Partner URLs live in a dedicated data file; page components + routes added, with a visible cross-link from the existing service-areas page ("Looking outside California? …nationwide service area network").
+- Both directory pages plus all partner URLs are in the generated sitemap (661 URLs total, verified after build).
+- Apostrophe in "thompson's-station-tennessee" kept verbatim per provided list; flagged for confirmation.
+- This turn's URL batch (~140 links, mostly small towns, incl. MA and first list contains none of TX/FL/GA) was integrated into the second page's directory.
 
 ## Open questions & assumptions
 
 - Correct slug for Thompson's Station, TN ("thompsons-station" vs "thompson's-station")?
-- Prior turn's grouping mentions states (Texas, Florida, Georgia) not in this turn's URL list — confirm full partner dataset source and whether counts (438 partner URLs) are consistent across turns.
+- Confirm full partner dataset source and whether total partner count (438 URLs) is consistent across turns; earlier grouping mentioned TX/FL/GA not present in recent lists.

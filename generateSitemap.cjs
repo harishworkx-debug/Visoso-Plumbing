@@ -61,6 +61,7 @@ blogs.forEach(slug => {
 
 // 5. Nationwide partner service area page + partner network sites
 addUrl('/partner-service-areas/', '0.8');
+addUrl('/plumbing-locations/', '0.8');
 const partnerUrls = partnerContent.match(/https:\/\/[a-z0-9.\-'']+\.visosoplomeriaeconomica\.com\//g) || [];
 [...new Set(partnerUrls)].forEach(url => {
   xml += `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;

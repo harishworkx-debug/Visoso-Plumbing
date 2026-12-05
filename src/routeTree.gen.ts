@@ -16,6 +16,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PartnerServiceAreasRouteImport } from './routes/partner-service-areas'
 import { Route as PlomeroAnaheimCaRouteImport } from './routes/plomero-anaheim-ca'
+import { Route as PlumbingLocationsRouteImport } from './routes/plumbing-locations'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -57,6 +58,11 @@ const PlomeroAnaheimCaRoute = PlomeroAnaheimCaRouteImport.update({
   path: '/plomero-anaheim-ca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlumbingLocationsRoute = PlumbingLocationsRouteImport.update({
+  id: '/plumbing-locations',
+  path: '/plumbing-locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
+  '/plumbing-locations': typeof PlumbingLocationsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
+  '/plumbing-locations': typeof PlumbingLocationsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/partner-service-areas': typeof PartnerServiceAreasRoute
   '/plomero-anaheim-ca': typeof PlomeroAnaheimCaRoute
+  '/plumbing-locations': typeof PlumbingLocationsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services': typeof ServicesRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partner-service-areas'
     | '/plomero-anaheim-ca'
+    | '/plumbing-locations'
     | '/privacy-policy'
     | '/service-areas'
     | '/services'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partner-service-areas'
     | '/plomero-anaheim-ca'
+    | '/plumbing-locations'
     | '/privacy-policy'
     | '/service-areas'
     | '/services'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partner-service-areas'
     | '/plomero-anaheim-ca'
+    | '/plumbing-locations'
     | '/privacy-policy'
     | '/service-areas'
     | '/services'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   PartnerServiceAreasRoute: typeof PartnerServiceAreasRoute
   PlomeroAnaheimCaRoute: typeof PlomeroAnaheimCaRoute
+  PlumbingLocationsRoute: typeof PlumbingLocationsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   ServicesRoute: typeof ServicesRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/plomero-anaheim-ca'
       fullPath: '/plomero-anaheim-ca'
       preLoaderRoute: typeof PlomeroAnaheimCaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plumbing-locations': {
+      id: '/plumbing-locations'
+      path: '/plumbing-locations'
+      fullPath: '/plumbing-locations'
+      preLoaderRoute: typeof PlumbingLocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -292,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   PartnerServiceAreasRoute: PartnerServiceAreasRoute,
   PlomeroAnaheimCaRoute: PlomeroAnaheimCaRoute,
+  PlumbingLocationsRoute: PlumbingLocationsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   ServicesRoute: ServicesRoute,

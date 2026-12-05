@@ -209,6 +209,17 @@ export function PartnerAreasPage() {
       >
         <CallBtn />
       </PageHero>
+      <Section className="!py-8 bg-surface border-b border-border">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Prefer browsing by tags? View the same cities in our{" "}
+            <a href="/plumbing-locations/" className="font-bold text-primary hover:underline">
+              plumbing locations directory
+            </a>
+            .
+          </p>
+        </div>
+      </Section>
       <Section>
         <div className="space-y-14">
           {PARTNER_STATES.map(({ state, cities }) => (
@@ -232,6 +243,52 @@ export function PartnerAreasPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <FinalCTA title="Need A Local Plumber Today?" />
+    </>
+  );
+}
+
+export function PartnerDirectoryPage() {
+  const sorted = [...PARTNER_STATES].sort((a, b) => a.state.localeCompare(b.state));
+  return (
+    <>
+      <PageHero
+        eyebrow="Find A Local Team"
+        title="Plumbing Locations Directory"
+        sub="Browse every city in the Visoso Plumbing network. Each link takes you to the local plumbing team serving that community."
+        image={anaheimImage}
+        imageAlt="Local plumbing service locations across the United States"
+      >
+        <CallBtn />
+      </PageHero>
+      <Section>
+        <p className="mx-auto mb-10 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+          Looking for our California home region? Visit the{" "}
+          <a href="/service-areas/" className="font-bold text-primary hover:underline">Orange County service areas</a>{" "}
+          or the{" "}
+          <a href="/partner-service-areas/" className="font-bold text-primary hover:underline">nationwide service area network</a>.
+        </p>
+        <div className="space-y-10">
+          {sorted.map(({ state, cities }) => (
+            <div key={state} className="rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
+              <h2 className="text-xl font-extrabold tracking-tight md:text-2xl">
+                Plumbing Services in {state}
+              </h2>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {cities.map((loc) => (
+                  <a
+                    key={loc.url}
+                    href={loc.url}
+                    className="rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {loc.city}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </div>
