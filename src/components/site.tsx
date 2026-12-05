@@ -140,6 +140,20 @@ export function Navbar() {
                     </Link>
                   ))}
                 </div>
+                <div className="mt-2 grid gap-1 border-t border-border pt-2">
+                  <a
+                    href="/partner-service-areas"
+                    className="rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                  >
+                    Nationwide Service Network
+                  </a>
+                  <a
+                    href="/plumbing-locations"
+                    className="rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                  >
+                    Plumbing Locations Directory
+                  </a>
+                </div>
               </div>
             )}
           </div>
@@ -174,6 +188,8 @@ export function Navbar() {
               { to: "/", label: "Home" },
               { to: "/services", label: "All Services" },
               { to: "/service-areas", label: "Service Areas" },
+              { to: "/partner-service-areas", label: "Nationwide Network" },
+              { to: "/plumbing-locations", label: "Locations Directory" },
               { to: "/blog", label: "Blog" },
               { to: "/about", label: "About" },
               { to: "/contact", label: "Contact" },
@@ -340,6 +356,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li className="mt-2 border-t border-white/10 pt-2">
+              <a href="/partner-service-areas" className="font-semibold opacity-90 hover:opacity-100">
+                Nationwide Service Network
+              </a>
+            </li>
+            <li>
+              <a href="/plumbing-locations" className="font-semibold opacity-90 hover:opacity-100">
+                Plumbing Locations Directory
+              </a>
+            </li>
           </ul>
         </div>
 
