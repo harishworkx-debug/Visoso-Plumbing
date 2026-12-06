@@ -120,7 +120,7 @@ const RAW_PARTNER_URLS = [
   "https://youngsville-north-carolina.visosoplomeriaeconomica.com/",
   "https://pittsboro-north-carolina.visosoplomeriaeconomica.com/",
   "https://fairview-tennessee.visosoplomeriaeconomica.com/",
-  "https://thompson's-station-tennessee.visosoplomeriaeconomica.com/",
+  "https://thompsons-station-tennessee.visosoplomeriaeconomica.com/",
   "https://nolensville-tennessee.visosoplomeriaeconomica.com/",
   "https://pleasant-view-tennessee.visosoplomeriaeconomica.com/",
   "https://greenbrier-tennessee.visosoplomeriaeconomica.com/",
