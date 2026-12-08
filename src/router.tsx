@@ -10,6 +10,9 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Canonicals + sitemap use trailing slashes; default 'never' 307-redirects
+    // them, which breaks Google indexing ("Redirect error").
+    trailingSlash: "always",
   });
 
   return router;
