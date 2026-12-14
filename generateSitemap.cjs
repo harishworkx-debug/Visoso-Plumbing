@@ -39,6 +39,11 @@ addUrl('/about/', '0.8');
 addUrl('/contact/', '0.8');
 addUrl('/blog/', '0.8');
 addUrl('/plomero-anaheim-ca/', '0.9');
+addUrl('/partner-service-areas/', '0.7');
+addUrl('/plumbing-locations/', '0.7');
+['a-b', 'c', 'd-f', 'g-h', 'i-l', 'm-n', 'o-p', 'q-s', 't-z'].forEach(group => {
+  addUrl(`/locations/${group}/`, '0.7');
+});
 addUrl('/privacy-policy/', '0.4', 'monthly');
 addUrl('/terms/', '0.4', 'monthly');
 
