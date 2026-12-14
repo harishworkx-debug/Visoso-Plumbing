@@ -22,6 +22,7 @@ import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogPostSlugRouteImport } from './routes/blog.$postSlug'
+import { Route as LocationsGroupRouteImport } from './routes/locations.$group'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +89,11 @@ const BlogPostSlugRoute = BlogPostSlugRouteImport.update({
   path: '/$postSlug',
   getParentRoute: () => BlogRoute,
 } as any)
+const LocationsGroupRoute = LocationsGroupRouteImport.update({
+  id: '/locations/$group',
+  path: '/locations/$group',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
+  '/locations/$group': typeof LocationsGroupRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
+  '/locations/$group': typeof LocationsGroupRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
+  '/locations/$group': typeof LocationsGroupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/blog/$postSlug'
+    | '/locations/$group'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/blog/$postSlug'
+    | '/locations/$group'
   id:
     | '__root__'
     | '/'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/blog/$postSlug'
+    | '/locations/$group'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   ServiceAreasRoute: typeof ServiceAreasRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  LocationsGroupRoute: typeof LocationsGroupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -291,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPostSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/locations/$group': {
+      id: '/locations/$group'
+      path: '/locations/$group'
+      fullPath: '/locations/$group'
+      preLoaderRoute: typeof LocationsGroupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceAreasRoute: ServiceAreasRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  LocationsGroupRoute: LocationsGroupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -9,6 +9,7 @@ import { BUSINESS, fullAddress } from "@/data/business";
 import { LOCATIONS } from "@/data/locations";
 import { POSTS } from "@/data/blog";
 import { PARTNER_STATES } from "@/data/partnerLocations";
+import { LOCATION_GROUPS } from "@/data/locationGroups";
 import { SERVICES } from "@/data/services";
 
 const serviceFaqs = [
@@ -221,30 +222,35 @@ export function PartnerAreasPage() {
         </div>
       </Section>
       <Section>
-        <div className="space-y-14">
-          {PARTNER_STATES.map(({ state, cities }) => (
-            <div key={state}>
-              <h2 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-tight md:text-3xl">
-                {state}
-                <span className="text-sm font-semibold text-muted-foreground">
-                  {cities.length} {cities.length === 1 ? "city" : "cities"}
-                </span>
-              </h2>
-              <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {cities.map((loc) => (
-                  <li key={loc.url}>
-                    <a
-                      href={loc.url}
-                      className="group inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-                    >
-                      Plumber in {loc.city}
-                      <ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">
+              Browse Service Areas by Alphabetical Group
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Select a city group below to view local plumbing teams in your area.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {LOCATION_GROUPS.map((group) => (
+              <Link
+                key={group.slug}
+                to="/locations/$group"
+                params={{ group: group.slug }}
+                className="group flex items-center justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary"
+              >
+                <div>
+                  <h3 className="text-lg font-extrabold text-foreground group-hover:text-primary">
+                    {group.label}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                    {group.cities.length} {group.cities.length === 1 ? "city" : "cities"}
+                  </p>
+                </div>
+                <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+              </Link>
+            ))}
+          </div>
         </div>
       </Section>
       <FinalCTA title="Need A Local Plumber Today?" />
@@ -272,25 +278,27 @@ export function PartnerDirectoryPage() {
           or the{" "}
           <a href="/partner-service-areas/" className="font-bold text-primary hover:underline">nationwide service area network</a>.
         </p>
-        <div className="space-y-10">
-          {sorted.map(({ state, cities }) => (
-            <div key={state} className="rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
-              <h2 className="text-xl font-extrabold tracking-tight md:text-2xl">
-                Plumbing Services in {state}
-              </h2>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {cities.map((loc) => (
-                  <a
-                    key={loc.url}
-                    href={loc.url}
-                    className="rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                  >
-                    {loc.city}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="mx-auto max-w-5xl">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {LOCATION_GROUPS.map((group) => (
+              <Link
+                key={group.slug}
+                to="/locations/$group"
+                params={{ group: group.slug }}
+                className="group flex items-center justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary"
+              >
+                <div>
+                  <h2 className="text-lg font-extrabold text-foreground group-hover:text-primary">
+                    {group.label}
+                  </h2>
+                  <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                    {group.cities.length} {group.cities.length === 1 ? "city" : "cities"}
+                  </p>
+                </div>
+                <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+              </Link>
+            ))}
+          </div>
         </div>
       </Section>
       <FinalCTA title="Need A Local Plumber Today?" />
